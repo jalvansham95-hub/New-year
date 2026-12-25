@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180812">
+
+<title>शैल पाण्डेय के लिए ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:#10070d;
+ color:#fff;
+ font-family:'Tiro Devanagari Hindi',serif;
+ overflow-x:hidden;
+}
+
+#stars,#petals,#fireworks{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+}
+
+#stars{z-index:0}
+#petals{z-index:4}
+#fireworks{z-index:8}
+
+.screen{
+ min-height:100svh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px 15px;
+ position:relative;
+ background:
+ radial-gradient(ellipse at 50% 10%,#64253e,transparent 50%),
+ radial-gradient(ellipse at 100% 100%,#371128,transparent 45%),
+ linear-gradient(145deg,#10070d,#1d0915,#0c060c);
+}
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ transition:opacity 1s,visibility 1s;
+}
+
+#intro.hide{
+ opacity:0;
+ visibility:hidden;
+}
+
+.wrapper{
+ width:100%;
+ max-width:650px;
+ margin:auto;
+ position:relative;
+ z-index:2;
+}
+
+.glass{
+ background:rgba(255,245,245,.055);
+ backdrop-filter:blur(20px);
+ border:1px solid rgba(255,213,174,.25);
+ border-radius:28px;
+ padding:30px 22px;
+ text-align:center;
+ box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+
+.eyebrow{
+ font-size:11px;
+ letter-spacing:3px;
+ color:#f5d49b;
+ margin-bottom:20px;
+}
+
+.rose-icon{
+ font-size:70px;
+ animation:float 3s infinite;
+ filter:drop-shadow(0 0 20px #ff629c);
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+
+.heading{
+ font-size:clamp(28px,7vw,45px);
+ line-height:1.6;
+ color:#f5d49b;
+ margin:15px 0;
+}
+
+.name{
+ font-size:clamp(27px,7vw,42px);
+ color:#ffabc8;
+ text-shadow:0 0 20px #d94a83;
+ margin:12px 0;
+}
+
+p{
+ font-size:14px;
+ line-height:2.3;
+ color:#f4dfe7;
+ margin:17px auto;
+}
+
+.gold-line{
+ height:1px;
+ width:110px;
+ background:linear-gradient(90deg,transparent,#f5d49b,transparent);
+ margin:25px auto;
+}
+
+.btn{
+ display:inline-block;
+ padding:14px 22px;
+ margin:9px 4px;
+ border-radius:50px;
+ border:1px solid #e8c58f;
+ background:linear-gradient(110deg,#a42e59,#641a42);
+ color:white;
+ font-family:inherit;
+ font-size:14px;
+ cursor:pointer;
+ box-shadow:0 8px 30px rgba(208,54,115,.25);
+ transition:.3s;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 30px #d94b8c;
+}
+
+.secondary{
+ background:rgba(255,255,255,.07);
+}
+
+#main{
+ display:none;
+ animation:appear 1.2s;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.hero-title{
+ font-size:clamp(27px,7vw,42px);
+ color:#f5d49b;
+ line-height:1.6;
+}
+
+.year{
+ font-family:'Yatra One',serif;
+ font-size:clamp(75px,19vw,120px);
+ color:#f5d49b;
+ text-shadow:0 0 35px #d58d43;
+}
+
+.heart{
+ display:inline-block;
+ font-size:38px;
+ animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.25)}
+}
+
+/* PHOTO FRAME */
+
+.photo-wrap{
+ width:100%;
+ max-width:370px;
+ margin:25px auto;
+ padding:8px;
+ border-radius:25px;
+ background:linear-gradient(135deg,#ffe3ae,#a54d76,#f7d59b);
+ box-shadow:0 0 30px rgba(255,120,170,.4);
+ animation:glow 3s alternate infinite;
+}
+
+@keyframes glow{
+ to{box-shadow:0 0 45px rgba(255,174,112,.5)}
+}
+
+.photo-inner{
+ border:1px solid white;
+ border-radius:19px;
+ overflow:hidden;
+ background:#180b16;
+}
+
+.photo-inner img{
+ width:100%;
+ height:auto;
+ max-height:570px;
+ object-fit:contain;
+ display:block;
+}
+
+.photo-caption{
+ padding:12px;
+ color:#f5d49b;
+ font-size:18px;
+ background:#291020;
+}
+
+.sender{
+ margin-top:17px;
+ font-size:18px;
+ color:#ffb7d0;
+ line-height:2;
+}
+
+.sender strong{
+ color:#f5d49b;
+ font-size:23px;
+}
+
+/* SHAYARI */
+
+.shayari{
+ padding:25px 17px;
+ margin:25px 0;
+ border:1px solid rgba(245,212,155,.35);
+ border-radius:23px;
+ background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,100,150,.04));
+ box-shadow:inset 0 0 25px rgba(255,255,255,.025);
+}
+
+.shayari h2{
+ color:#ffabc8;
+ font-size:23px;
+ margin-bottom:18px;
+}
+
+.shayari p{
+ color:#ffe5ed;
+ font-size:15px;
+ line-height:2.5;
+}
+
+/* MUSIC */
+
+.music-box{
+ padding:20px 12px;
+ margin:25px 0;
+ border:1px solid rgba(245,212,155,.3);
+ border-radius:20px;
+ background:rgba(255,255,255,.045);
+}
+
+.music-icon{
+ font-size:35px;
+ margin-bottom:10px;
+}
+
+#musicStatus{
+ font-size:12px;
+ color:#f5d49b;
+ margin-top:10px;
+}
+
+#letter{
+ display:none;
+ padding:24px 17px;
+ margin:22px 0;
+ border:1px solid #c78b87;
+ border-radius:22px;
+ background:linear-gradient(145deg,#391329,#1d0c19);
+ animation:appear 1s;
+}
+
+#letter h2{
+ color:#f5d49b;
+ margin-bottom:15px;
+}
+
+.signature{
+ font-size:24px;
+ color:#ffabc8;
+ margin-top:20px;
+}
+
+.final-message{
+ padding:28px 17px;
+ margin-top:28px;
+ border-radius:22px;
+ border:1px solid #d2a46e;
+ background:linear-gradient(145deg,#42152d,#200d1c);
+}
+
+.final-message h2{
+ color:#f5d49b;
+ line-height:1.8;
+}
+
+.footer{
+ color:#d9b2c0;
+ font-size:12px;
+ margin-top:25px;
+}
+
+.petal{
+ position:absolute;
+ top:-40px;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(650deg);
+  opacity:0;
+ }
+}
+
+@media(max-width:480px){
+ .glass{padding:25px 16px}
+ p{font-size:13px}
+ .shayari p{font-size:14px}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div id="petals"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- WELCOME SCREEN -->
+
+<section class="screen" id="intro">
+
+<div class="wrapper">
+<div class="glass">
+
+ <div class="eyebrow">✦ एक खास तोहफा ✦</div>
+
+ <div class="rose-icon">🌹</div>
+
+ <h1 class="heading">एक पल रुकिए...</h1>
+
+ <div class="name">प्रिय शैल पाण्डेय ❤️</div>
+
+ <div class="gold-line"></div>
+
+ <p>
+ कुछ एहसास शब्दों में नहीं कहे जाते,
+ उन्हें सिर्फ दिल से महसूस किया जाता है।
+ <br><br>
+ आपके लिए एक छोटा सा सरप्राइज है।
+ उम्मीद है इसे देखकर आपके चेहरे पर
+ एक प्यारी सी मुस्कान आ जाएगी।
+ </p>
+
+ <div class="heart">❤️</div>
+
+ <button class="btn" onclick="openGift()">
+ 💌 मेरा तोहफा खोलें
+ </button>
+
+ <div class="eyebrow" style="margin-top:25px">
+ सिर्फ आपके लिए, दिल से
+ </div>
+
+</div>
+</div>
+</section>
+
+
+<!-- MAIN WEBSITE -->
+
+<main class="screen" id="main">
+
+<div class="wrapper">
+<div class="glass">
+
+ <div class="eyebrow">✦ एक नई शुरुआत ✦</div>
+
+ <h1 class="hero-title">
+ नववर्ष की हार्दिक शुभकामनाएँ
+ </h1>
+
+ <div class="year">२०२७</div>
+
+ <div class="heart">❤️</div>
+
+ <div class="name">शैल पाण्डेय</div>
+
+ <div class="gold-line"></div>
+
+ <!-- SHAIL PHOTO -->
+
+ <div class="photo-wrap">
+  <div class="photo-inner">
+
+   <img src="shail-pandey.webp"
+        alt="शैल पाण्डेय की तस्वीर">
+
+   <div class="photo-caption">
+    🌹 एक खूबसूरत एहसास 🌹
+   </div>
+
+  </div>
+ </div>
+
+ <!-- SENDER NAME -->
+
+ <div class="sender">
+   सप्रेम, आपकी खुशियों की कामना के साथ
+   <br>
+   <strong>सत्य नारायण ❤️</strong>
+ </div>
+
+ <div class="gold-line"></div>
+
+ <!-- ROMANTIC SHAYARI -->
+
+ <div class="shayari">
+
+  <h2>🌹 आपके नाम एक छोटी सी शायरी 🌹</h2>
+
+  <p>
+   चाँद की रोशनी से भी प्यारी आपकी मुस्कान हो,
+   हर सुबह आपकी जिंदगी में खुशियों का पैगाम हो।
+   <br><br>
+
+   फूलों की तरह महकता रहे आपका हर एक दिन,
+   आपकी हर ख्वाहिश पूरी हो, यही मेरी दुआ हर दिन।
+   <br><br>
+
+   नए साल में बस इतनी सी फरियाद है मेरी,
+   आपकी मुस्कान बनी रहे, यही सबसे बड़ी चाहत है मेरी।
+  </p>
+
+  <div class="heart">💗</div>
+
+ </div>
+
+ <!-- MAIN WISHES -->
+
+ <div class="shayari">
+
+  <h2>आपके लिए कुछ खास ❤️</h2>
+
+  <p>
+   नया साल आपके जीवन में
+   खुशियों की एक नई रोशनी लेकर आए।
+   <br><br>
+
+   आपकी हर सुबह उम्मीदों से भरी हो,
+   हर शाम सुकून का एहसास दे।
+   <br><br>
+
+   आपके सारे सपने पूरे हों,
+   हर मंजिल आपके कदम चूमे,
+   और आपके चेहरे की प्यारी सी मुस्कान
+   हमेशा बनी रहे।
+   <br><br>
+
+   कुछ लोग जिंदगी में इतने खास होते हैं
+   कि उनका ख्याल आते ही
+   चेहरे पर मुस्कान आ जाती है।
+   <br><br>
+
+   आप भी उन्हीं खूबसूरत एहसासों में
+   से एक हैं।
+  </p>
+
+ </div>
+
+ <!-- MUSIC CONSENT -->
+
+ <div class="music-box">
+
+  <div class="music-icon">🎵</div>
+
+  <h2 class="pink">एक खूबसूरत धुन आपके लिए</h2>
+
+  <p>
+   अगर आप चाहें, तो इस खास पल के साथ
+   एक प्यारी सी रोमांटिक धुन भी सुन सकती हैं।
+  </p>
+
+  <button class="btn" id="musicButton" onclick="toggleMusic()">
+   🎶 संगीत सुनना चाहेंगी?
+  </button>
+
+  <div id="musicStatus">
+   आपकी अनुमति के बिना संगीत शुरू नहीं होगा।
+  </div>
+
+ </div>
+
+ <!-- LOVE LETTER -->
+
+ <button class="btn" onclick="openLetter()">
+ 💌 दिल की एक खास बात
+ </button>
+
+ <div id="letter">
+
+  <h2>सिर्फ आपके लिए ❤️</h2>
+
+  <p>
+   प्रिय शैल पाण्डेय,
+   <br><br>
+
+   पता नहीं आने वाला साल हमारे लिए
+   क्या लेकर आएगा, लेकिन मेरी दिल से
+   यही दुआ है कि आपकी जिंदगी में
+   कभी खुशियों की कमी न हो।
+   <br><br>
+
+   जब भी आप मुस्कुराएँ,
+   आपकी मुस्कान की वजह
+   कोई खूबसूरत पल बने।
+   <br><br>
+
+   कुछ लोग जिंदगी में अचानक आते हैं,
+   लेकिन दिल में एक खास जगह बना लेते हैं।
+   <br><br>
+
+   मेरी बस इतनी सी ख्वाहिश है
+   कि आप हमेशा खुश रहें,
+   आपकी आँखों में सपने हों
+   और दिल में सुकून हो।
+   <br><br>
+
+   आपकी मुस्कान मेरे लिए
+   इस नए साल का सबसे खूबसूरत तोहफा है।
+  </p>
+
+  <div class="signature">
+   हमेशा मुस्कुराते रहिए 🌹
+  </div>
+
+ </div>
+
+ <!-- FINAL MESSAGE -->
+
+ <div class="final-message">
+
+  <div class="rose-icon">🌹</div>
+
+  <h2>
+   एक आखिरी बात...
+  </h2>
+
+  <p>
+   यह छोटा सा तोहफा सिर्फ आपके चेहरे पर
+   मुस्कान लाने के लिए बनाया है।
+   <br><br>
+
+   अगर इसे देखकर आपके चेहरे पर
+   थोड़ी सी भी मुस्कान आई,
+   तो मेरी यह छोटी सी कोशिश सफल हो गई।
+   <br><br>
+
+   आपका आने वाला हर दिन
+   खुशियों और खूबसूरत यादों से भरा रहे।
+  </p>
+
+  <div class="heart">❤️</div>
+
+  <div class="signature">
+   सप्रेम – सत्य नारायण
+  </div>
+
+ </div>
+
+ <div class="gold-line"></div>
+
+ <button class="btn" onclick="celebrate()">
+ 🎆 खुशियों की आतिशबाजी
+ </button>
+
+ <button class="btn secondary" onclick="sharePage()">
+ ↗ शुभकामनाएँ साझा करें
+ </button>
+
+ <div class="footer">
+  ❤️ सिर्फ आपके लिए, दिल से ❤️
+ </div>
+
+</div>
+</div>
+</main>
+
+
+<!-- MUSIC FILE -->
+
+<audio id="music" loop preload="none">
+ <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// OPEN GIFT
+function openGift(){
+
+ const intro=document.getElementById("intro");
+
+ intro.classList.add("hide");
+
+ setTimeout(()=>{
+
+  intro.style.display="none";
+
+  document.getElementById("main").style.display="flex";
+
+  window.scrollTo(0,0);
+
+  celebrate();
+
+ },900);
+}
+
+
+// ROMANTIC LETTER
+function openLetter(){
+
+ const letter=document.getElementById("letter");
+
+ letter.style.display="block";
+
+ letter.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+ celebrate();
+}
+
+
+// MUSIC WITH EXPLICIT USER CONSENT
+const music=document.getElementById("music");
+const musicButton=document.getElementById("musicButton");
+const musicStatus=document.getElementById("musicStatus");
+
+let playing=false;
+
+async function toggleMusic(){
+
+ if(!playing){
+
+  try{
+
+   await music.play();
+
+   playing=true;
+
+   musicButton.innerHTML="⏸ संगीत रोकें";
+
+   musicStatus.innerHTML="आपकी पसंद पर संगीत चल रहा है। ❤️";
+
+  }catch(error){
+
+   musicStatus.innerHTML=
+   "संगीत फाइल उपलब्ध नहीं है। कृपया रोमांटिक-music.mp3 जोड़ें।";
+
+  }
+
+ }else{
+
+  music.pause();
+
+  playing=false;
+
+  musicButton.innerHTML="🎶 संगीत फिर से सुनें";
+
+  musicStatus.innerHTML="संगीत रोक दिया गया है।";
+
+ }
+}
+
+
+// FLOATING ROSE PETALS
+function createPetal(){
+
+ const p=document.createElement("div");
+
+ p.className="petal";
+
+ p.textContent=["🌹","🌸","💗","✨","❤️"][
+  Math.floor(Math.random()*5)
+ ];
+
+ p.style.left=Math.random()*100+"vw";
+
+ p.style.fontSize=(15+Math.random()*22)+"px";
+
+ p.style.animationDuration=(5+Math.random()*6)+"s";
+
+ document.getElementById("petals").appendChild(p);
+
+ setTimeout(()=>p.remove(),12000);
+}
+
+setInterval(createPetal,650);
+
+
+// TWINKLING STARS
+const starCanvas=document.getElementById("stars");
+const starCtx=starCanvas.getContext("2d");
+
+let stars=[];
+
+function resizeStars(){
+
+ starCanvas.width=innerWidth;
+ starCanvas.height=innerHeight;
+
+ stars=Array.from({length:80},()=>({
+  x:Math.random()*starCanvas.width,
+  y:Math.random()*starCanvas.height,
+  r:Math.random()*1.7,
+  a:Math.random()
+ }));
+
+}
+
+resizeStars();
+
+window.addEventListener("resize",resizeStars);
+
+function drawStars(){
+
+ starCtx.clearRect(0,0,starCanvas.width,starCanvas.height);
+
+ stars.forEach(s=>{
+
+  s.a+=.015;
+
+  starCtx.fillStyle=
+  `rgba(255,220,210,${.2+.6*Math.abs(Math.sin(s.a))})`;
+
+  starCtx.beginPath();
+
+  starCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+  starCtx.fill();
+
+ });
+
+ requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+
+// FIREWORKS
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+
+function resizeFireworks(){
+
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+}
+
+resizeFireworks();
+
+window.addEventListener("resize",resizeFireworks);
+
+function burst(x,y){
+
+ for(let i=0;i<65;i++){
+
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*4.5+1;
+
+  particles.push({
+
+   x,y,
+
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+
+   life:90,
+
+   color:`hsl(${Math.random()*360},100%,75%)`
+
+  });
+
+ }
+
+}
+
+function celebrate(){
+
+ for(let i=0;i<7;i++){
+
+  setTimeout(()=>{
+
+   burst(
+    Math.random()*canvas.width,
+    Math.random()*canvas.height*.55
+   );
+
+  },i*220);
+
+ }
+
+}
+
+function animate(){
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,i)=>{
+
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.025;
+  p.life--;
+
+  ctx.globalAlpha=Math.max(0,p.life/90);
+  ctx.fillStyle=p.color;
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+
+  if(p.life<=0)particles.splice(i,1);
+
+ });
+
+ ctx.globalAlpha=1;
+
+ requestAnimationFrame(animate);
+
+}
+
+animate();
+
+
+// SHARE WEBSITE
+async function sharePage(){
+
+ const data={
+
+  title:"शैल पाण्डेय के लिए ❤️",
+
+  text:"आपके लिए एक खूबसूरत नववर्ष का तोहफा। ❤️",
+
+  url:location.href
+
+ };
+
+ if(navigator.share){
+
+  try{
+   await navigator.share(data);
+  }catch(e){}
+
+ }else{
+
+  try{
+
+   await navigator.clipboard.writeText(location.href);
+
+   alert("वेबसाइट का लिंक कॉपी हो गया है।");
+
+  }catch(e){
+
+   alert("वेबसाइट को ऑनलाइन अपलोड करके उसका लिंक साझा करें।");
+
+  }
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
+
